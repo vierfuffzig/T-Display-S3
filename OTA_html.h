@@ -427,7 +427,7 @@ void html_config(String& webpage){
   //speed_screen
   webpage += "<tr>\n<td>Speed screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='speed_screen' value="+String(config.speed_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Allows to choose what data to show while going faster than stat_speed. Uses two optional top-row items and one big bold number for the main item. <br> 1 = 2s max, 5x10 avg and actual speed, 2 = max alpha, best hour and total distance, 3 = Alfa, 4 = mile, 5 = total distance, 6 = 2s and 10s max, 7 = switching between alfa and 500m, 8 = switching between alfa and 1h, 9 = alfa, 1h, and best 10s run. <br> Choose more than 1 digit to toggle respective screens !</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>No options here yet, work in progress. 1 = two smaller toprow items showing 2s max and half hour, on big bold central number showing total distance</td>\n</tr>\n";  
   //speed_field
   webpage += "<tr>\n<td>Show speed screen</td><td>\n";
   webpage += "<input size='8' type='number' required name='speed_field' min='0' max='99999' value="+String(config.field)+" step='1'>\n";

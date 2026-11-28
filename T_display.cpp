@@ -213,7 +213,7 @@ void Best_5_Alfas_A(String Message, Alfa_speed A) {
   sprite.pushSprite(0,0);
 }
 
-void Boot_Screen1(void){
+void Boot_Screen1(float lipo_voltage){
   if((!sdOK)&(!LittleFS_OK)){
     tft.init();
     tft.setRotation(1);
@@ -230,8 +230,8 @@ void Boot_Screen1(void){
     sprite.loadFont(Noto_Sans_Bold26);
     sprite.println("ESP-GPS booting...");
     int color= TFT_GREEN;
-    if(RTC_voltage_bat<MINIMUM_VOLTAGE+0.5)color=TFT_YELLOW;
-    if(RTC_voltage_bat<MINIMUM_VOLTAGE+0.3)color=TFT_RED;
+    if(lipo_voltage<MINIMUM_VOLTAGE+0.5)color=TFT_YELLOW;
+    if(lipo_voltage<MINIMUM_VOLTAGE+0.3)color=TFT_RED;
     sprite.setCursor(10, 35);
     sprite.setTextColor(color);
     sprite.printf("Bat: %.2f",RTC_voltage_bat);
@@ -405,10 +405,10 @@ void Update_screen(int screen){
   sprite.unloadFont();
   sprite.loadFont(Noto_Sans_Bold26);
   sprite.setCursor(120,10);
-  sprite.print("5x10: ");
+  sprite.print("1/2h: ");
   sprite.unloadFont();
   sprite.loadFont(Aerial30);
-  sprite.println(S10.avg_5runs * calibration_speed,1);
+  sprite.println(S1800.display_max_speed * calibration_speed,1);
   sprite.setCursor(10,130);
   sprite.setTextColor(TFT_WHITE);
   sprite.unloadFont();

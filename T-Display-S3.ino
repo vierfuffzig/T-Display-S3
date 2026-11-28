@@ -64,7 +64,7 @@ void setup() {
   if(RTC_voltage_bat> (MINIMUM_VOLTAGE+0.2)){setCpuFrequencyMhz(40);}
   else {};
   Serial.print("Actual CPU freq @ Boot_screen= "); Serial.println (getCpuFrequencyMhz());
-  Boot_Screen1();
+  Boot_Screen1(RTC_voltage_bat);
   delay(100);
   Serial.println(F("TFT Initialized"));
   Serial.println(RTC_calibration_bat);
