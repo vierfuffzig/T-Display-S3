@@ -15,7 +15,7 @@ void Ublox_on(){
   pinMode(UBLOX_POWER3, OUTPUT);//Power beitiansee
   rtc_gpio_set_drive_capability(UBLOX_RTC_GPIO1,GPIO_DRIVE_CAP_3);// https://www.esp32.com/viewtopic.php?t=5840
   rtc_gpio_set_drive_capability(UBLOX_RTC_GPIO2,GPIO_DRIVE_CAP_3);//3.0V @ ublox gps current 50 mA
-  gpio_set_drive_capability(UBLOX_GPIO3,GPIO_DRIVE_CAP_3);//rtc_gpio_ necessary, if not no output on RTC_pins 25 en 26, 13/3/2022
+  rtc_gpio_set_drive_capability(UBLOX_RTC_GPIO3,GPIO_DRIVE_CAP_3);//rtc_gpio_ necessary, if not no output on RTC_pins 25 en 26, 13/3/2022
   delay(50);
   digitalWrite(UBLOX_POWER1, HIGH); 
   digitalWrite(UBLOX_POWER2, HIGH);

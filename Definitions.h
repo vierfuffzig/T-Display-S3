@@ -47,7 +47,7 @@
 #define UBLOX_POWER2 2
 #define UBLOX_RTC_GPIO2 GPIO_NUM_2
 #define UBLOX_POWER3 3
-#define UBLOX_GPIO3 GPIO_NUM_3
+#define UBLOX_RTC_GPIO3 GPIO_NUM_3
 
 /*Other definitions...**********************************************************************/
 #define CALIBRATION_BAT_V 1.3;
