@@ -427,7 +427,7 @@ void html_config(String& webpage){
   //speed_screen
   webpage += "<tr>\n<td>Speed screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='speed_screen' value="+String(config.speed_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed:<br> 1 = two small top row items showing 2s max and 2s avg, one bold central number showing actual speed<br> 2 = top row shows 10s max and and 10s avg, last 10s last run in bold letters<br> 3 = 2s max and averag alfa500 plus total distance in bold letter<br> 4 = average alfa, half hour plus total distance in bold letters</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed:<br> 1 = two small top row items showing 2s max and 2s avg, one bold central number showing actual speed<br> 2 = top row shows 10s max and and 10s avg, last 10s last run in bold letters<br> 3 = 2s max and averag alfa500 plus total distance in bold letter<br> 4 = average alfa, half hour plus total distance in bold letters<br> Optionally toggle through multiple screens with a short button press</td>\n</tr>\n";  
   //speed_field
   webpage += "<tr>\n<td>Show speed screen</td><td>\n";
   webpage += "<input size='8' type='number' required name='speed_field' min='0' max='99999' value="+String(config.field)+" step='1'>\n";
