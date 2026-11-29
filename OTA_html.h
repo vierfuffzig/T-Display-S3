@@ -392,7 +392,7 @@ void html_config(String& webpage){
     Drop_down_menu(config.sample_rate,15,"15 Hz",webpage);
     Drop_down_menu(config.sample_rate,20,"20 Hz",webpage);
     }
-  webpage += "</select>\n</td><td>Choose 5Hz for good accuracy / filesize ratio. <br> Choose up to 10Hz in standard mode and up to 20Hz for M8 / M9 in performance mode. Higher rates produce larger the files at higher CPU load. <br> One UBX NavPVT message is 100byte, log file size at 1Hz = 360kb/hour, at 10Hz = 3.6Mb/hour!<br>The M10's maximum sample-rates depend on GNSS settings: 4 GNSS : max  4 Hz, 3 GNSS : max 5 Hz, 2 GNSS : max 10 Hz !</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Choose 5Hz for good accuracy / filesize ratio. <br> Choose up to 10Hz in standard mode and up to 20Hz for M8 / M9 in performance mode. Higher rates produce larger files at higher CPU load. <br> One UBX NavPVT message is 100byte, log file size at 1Hz = 360kb/hour, at 10Hz = 3.6Mb/hour!<br>The M10's maximum sample-rates depend on GNSS settings: 4 GNSS : max  4 Hz, 3 GNSS : max 5 Hz, 2 GNSS : max 10 Hz !</td>\n</tr>\n";
   //cpu_freq
   webpage += "<tr>\n<td>CPU frequency</td><td>\n<select id='CPU_freq' name='CPU_freq'>";
   Drop_down_menu(config.cpu_freq,40,"40 MHz",webpage);
@@ -427,11 +427,11 @@ void html_config(String& webpage){
   //speed_screen
   webpage += "<tr>\n<td>Speed screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='speed_screen' value="+String(config.speed_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>No options here yet, work in progress. 1 = two smaller toprow items showing 2s max and half hour, on big bold central number showing total distance</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed:<br> 1 = two small top row items showing 2s max and 2s avg, one bold central number showing actual speed<br> 2 = top row shows 10s max and and 10s avg, last 10s last run in bold letters<br> 3 = 2s max and averag alfa500 plus total distance in bold letter<br> 4 = average alfa, half hour plus total distance in bold letters</td>\n</tr>\n";  
   //speed_field
   webpage += "<tr>\n<td>Show speed screen</td><td>\n";
   webpage += "<input size='8' type='number' required name='speed_field' min='0' max='99999' value="+String(config.field)+" step='1'>\n";
-  webpage += "</select>\n</td><td>Setting to 0 switches off the screen while going faster than stat_speed. Improves battery life !</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Setting to 0 switches off the screen while going faster than speed screen speed. Improves battery life !</td>\n</tr>\n";
   //speed_large_font
   #ifndef TTGO_T_DISPLAY
   webpage += "<tr><td>speed_large_font</td><td>\n<select id='speed_large_font' name='speed_large_font'>\n";

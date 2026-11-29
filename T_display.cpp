@@ -124,6 +124,33 @@ const char* gpsChip(int longname) {
       break;
   }
 }  
+void speed_items(String Item1, String Item2, float Value1, float Value2, float ValueBold) {
+  sprite.fillSprite(TFT_BLACK);
+  sprite.setTextColor(TFT_WHITE);
+  sprite.unloadFont();
+  sprite.loadFont(Noto_Sans_Bold26);
+  sprite.setCursor(10,10);
+  sprite.print(Item1);
+  sprite.unloadFont();
+  sprite.loadFont(Aerial30);
+  sprite.print(Value1,1);
+  sprite.unloadFont();
+  sprite.loadFont(Noto_Sans_Bold26);
+  sprite.setCursor(170,10);
+  sprite.print(Item2);
+  sprite.unloadFont();
+  sprite.loadFont(Aerial30);
+  sprite.println(Value2,1);
+  sprite.setCursor(10,130);
+  sprite.setTextColor(TFT_WHITE);
+  sprite.unloadFont();
+  sprite.setFreeFont(&FreeSansBold60pt7b);
+  //sprite.setTextSize(2);
+  //sprite.setFreeFont(&SansSerif_bold_96_nr);
+  sprite.print(ValueBold,1);
+  //sprite.setTextSize(2);
+  sprite.pushSprite(0,0);
+}
  void Stats_4lines(String Message1, String Message2, String Message3, String Message4, float Value1, float Value2, float Value3, float Value4) {
   #define STAT4_ROW2 170
   #define DIS_WIDTH 240
@@ -234,7 +261,7 @@ void Boot_Screen1(float lipo_voltage){
     if(lipo_voltage<MINIMUM_VOLTAGE+0.3)color=TFT_RED;
     sprite.setCursor(10, 35);
     sprite.setTextColor(color);
-    sprite.printf("Bat: %.2f",RTC_voltage_bat);
+    sprite.printf("Bat: %.2f",lipo_voltage);
     sprite.setCursor(10, 110);
     sprite.print(SW_version);
     sprite.pushSprite(0,0);
@@ -393,32 +420,20 @@ void Update_screen(int screen){
   }   
 //*********************************************************************************************************************************************************************
   if(screen==SPEED) {
-  sprite.fillSprite(TFT_BLACK);
-  sprite.setTextColor(TFT_WHITE);
-  sprite.unloadFont();
-  sprite.loadFont(Noto_Sans_Bold26);
-  sprite.setCursor(10,10);
-  sprite.print("2s: ");
-  sprite.unloadFont();
-  sprite.loadFont(Aerial30);
-  sprite.print(S2.display_max_speed * calibration_speed,1);
-  sprite.unloadFont();
-  sprite.loadFont(Noto_Sans_Bold26);
-  sprite.setCursor(120,10);
-  sprite.print("1/2h: ");
-  sprite.unloadFont();
-  sprite.loadFont(Aerial30);
-  sprite.println(S1800.display_max_speed * calibration_speed,1);
-  sprite.setCursor(10,130);
-  sprite.setTextColor(TFT_WHITE);
-  sprite.unloadFont();
-  sprite.setFreeFont(&FreeSansBold60pt7b);
-  //sprite.setTextSize(2);
-  //sprite.setFreeFont(&SansSerif_bold_96_nr);
-  sprite.print(Ublox.total_distance / 1000.0/1000.0,1);
-  //sprite.setTextSize(2);
-  sprite.pushSprite(0,0);
+    if (config.field_actual == SPEED1) {
+    speed_items("2sMax: ", "2sAvg: ", S2.display_max_speed * calibration_speed, S2.avg_5runs * calibration_speed, gps_speed * calibration_speed);
+    }
+  if (config.field_actual == SPEED2) {
+    speed_items("10sMax: ", "10sAvg: ", S10.display_max_speed * calibration_speed, S10.avg_5runs * calibration_speed, S10.display_last_run * calibration_speed);
+    }
+  if (config.field_actual == SPEED3) {
+    speed_items("2sMax: ", "Alfa: ", S2.display_max_speed * calibration_speed, A500.avg_speed[9] * calibration_speed, Ublox.total_distance / 1000.0/1000.0);
+    }
+  if (config.field_actual == SPEED4) {
+    speed_items("Alfa: ", "1/2h: ", A500.avg_speed[9] * calibration_speed, S1800.display_max_speed * calibration_speed, Ublox.total_distance / 1000.0/1000.0);
+    }
   }
+    
 //****************************************************************************************************************************************************************************
   if(screen==STATS1){ 
     #define ROW1 80
