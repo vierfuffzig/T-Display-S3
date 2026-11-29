@@ -1,6 +1,10 @@
-  ### Changes SW 5.93
+  ### Changes SW 5.93  
 * changes for ESP32-S3 target
 * add gpy and sbp clock drift corrections from ESP-GPS main
+* optimize screen use for 170 x 320
+* fix WiFiEvent_t syntax for espressif 2.0.3
+* use 3 high cap gpios for ublox power
+* add speed screen options
   ### Changes SW 5.92
 * Support for 115200 baud gps modules (Beitian Bx122)
 * Added two digits after decimal point in some statscreens
