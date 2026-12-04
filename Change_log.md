@@ -5,6 +5,9 @@
 * fix WiFiEvent_t syntax for espressif 2.0.3
 * use 3 high cap gpios for ublox power
 * add speed screen options
+* add logtime_left
+* add session_time
+* change color scheme and stat screen layouts
   ### Changes SW 5.92
 * Support for 115200 baud gps modules (Beitian Bx122)
 * Added two digits after decimal point in some statscreens

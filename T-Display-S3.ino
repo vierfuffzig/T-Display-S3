@@ -85,7 +85,7 @@ void setup() {
       Serial.print("LITTLEFS Mounted with success. Total space= ");
       int total_Mbytes = LittleFS.totalBytes()/(1024*1024);
       int used_Mbytes = LittleFS.usedBytes()/(1024*1024);
-      freeSpace=total_Mbytes-used_Mbytes;
+      //freeSpace=total_Mbytes-used_Mbytes;
       Serial.print(total_Mbytes);
       Serial.println(" Mbytes");
       Serial.print("Free space left= ");

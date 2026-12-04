@@ -84,6 +84,12 @@ String file_size(int kbytes) {
   else fsize = String(kbytes / 1024.0 / 1024.0, 2) + " GB";
   return fsize;
 }
+String logtime_left(int log_minutes){
+  String logtime="";
+  if (log_minutes<600) logtime= String(log_minutes)+ " Minutes";
+  else logtime = String(log_minutes/60)+ " Hours";
+  return logtime;
+}
 //changes JH 19/11/2022, added for formatting timestamp file
 String Print_time(time_t timestamp) {
   char buff[30];
@@ -286,7 +292,9 @@ void SD_dir(int archive) {
     String font_color_start = "<FONT COLOR=\"RED\">";
     String font_color_end ="</FONT>"; 
     String voltage_percent;
-    String free_space = "Free storage space = " + file_size(free_kbytes);
+    //String free_space = "Free storage space = " + file_size(free_kbytes);
+    String free_space = "Free storage space = " + file_size(Free_space()) + ". Logspace left: "+logtime_left(Logtime_left(Free_space()));
+    if(Logtime_left(Free_space())<200)free_space= "<h3>"+ font_color_start+free_space+font_color_end + "</h3>";
     String voltage_lipo = "&emsp;Bat voltage = " + String(RTC_voltage_bat, 2) + " Volt";
     String firmware = "Firmware "+ String(SW_version);
     String gps_warning = "<h3>"+ font_color_start+"Sample-rate too high for the actual gnss setting, possible lost points in the log file !!"+font_color_end + "</h3>";

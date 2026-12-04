@@ -565,3 +565,26 @@ void TimeZone_env (float timezone){     //without daylight saving, standard TZ s
     } 
   }
 }
+uint64_t Free_space(void){
+  uint64_t free_kbytes=0;
+  if(LittleFS_OK) free_kbytes = (LittleFS.totalBytes() - LittleFS.usedBytes())/1024;
+  if(sdOK) {
+    uint64_t totalBytes=SD.totalBytes();
+    uint64_t usedBytes=SD.usedBytes();
+    free_kbytes=(totalBytes-usedBytes)/1024;
+    }
+  return free_kbytes;
+}
+int Logtime_left (uint64_t kbytes){
+  uint64_t free_kbytes=0;
+    if(LittleFS_OK) free_kbytes = (LittleFS.totalBytes() - LittleFS.usedBytes())/1024;
+    if(sdOK) {
+        uint64_t totalBytes=SD.totalBytes();
+        uint64_t usedBytes=SD.usedBytes();
+        free_kbytes=(totalBytes-usedBytes)/1024;
+        }
+    int data_rate = (config.logGPY*24+config.logUBX*100+config.logSBP*32+1)*config.sample_rate+config.logGPX*230;//+1 to prevent divide by 0 !!!
+    uint64_t logtime_left_sec = free_kbytes/data_rate*1024;
+    int logtime_left_min = logtime_left_sec/60; 
+    return logtime_left_min;   
+}

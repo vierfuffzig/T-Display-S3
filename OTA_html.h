@@ -5,7 +5,7 @@ const char html_header[] PROGMEM = R"=====(
 <html><head><meta charset="UTF-8"><title>ESP-GPS-Logger</title>
  <style>
         .button {
-            background-color: #04aa6d; /* Green */
+            background-color: #0f0fdb; /* Blue */
             border: none;
             color: white;
             padding: 8px 20px;
@@ -240,7 +240,7 @@ const char html_header[] PROGMEM = R"=====(
             padding-top: 12px;
             padding-bottom: 12px;
             text-align: left;
-            background-color: #04aa6d;
+            background-color: #0f0fdb;
             color: #fff;
         }
  </style>
@@ -250,7 +250,7 @@ const char html_header[] PROGMEM = R"=====(
   <nav class="navbar-container container">
     <a href="/" class="home-link">
       <div class="navbar-logo"></div>
-      ESP-GPS-T-Logger 
+      ESP-GPS
       </a>
     <button type="button" id="navbar-toggle" aria-controls="navbar-menu" aria-label="Toggle menu" aria-expanded="false">
       <span class="icon-bar"></span>
@@ -259,7 +259,7 @@ const char html_header[] PROGMEM = R"=====(
     </button>
     <div id="navbar-menu" aria-labelledby="navbar-toggle">
       <ul class="navbar-links">
-        <li class="navbar-item"><a class="navbar-link" href='https://github.com/RP6conrad/ESP-GPS-Logger' target='_blank'>Github</a></li>
+        <li class="navbar-item"><a class="navbar-link" href='https://github.com/vierfuffzig/T-Display-S3' target='_blank'>Github</a></li>
         <li class="navbar-item"><a class="navbar-link" href="/gpstc">GPSTC</a></li>
         <li class="navbar-item"><a class="navbar-link" href="/">Files</a></li>
         <li class="navbar-item"><a class="navbar-link" href="/archive_file">Archive Files</a></li>
@@ -427,7 +427,7 @@ void html_config(String& webpage){
   //speed_screen
   webpage += "<tr>\n<td>Speed screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='speed_screen' value="+String(config.speed_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed:<br> 1 = two small top row items showing 2s max and 2s avg, one bold central number showing actual speed<br> 2 = top row shows 10s max and and 10s avg, last 10s last run in bold letters<br> 3 = 2s max and averag alfa500 plus total distance in bold letter<br> 4 = average alfa, half hour plus total distance in bold letters<br> Optionally toggle through multiple screens with a short button press</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed:<br> 1 = two small top row items showing 2s max and 2s avg, one bold central number showing actual speed<br> 2 = top row shows 10s max and and 10s avg, last 10s last run in bold letters<br> 3 = 2s max and session time plus total distance in bold letter<br> 4 = average alfa, half hour plus total distance in bold letters<br> Optionally toggle through multiple screens with a short button press</td>\n</tr>\n";  
   //speed_field
   webpage += "<tr>\n<td>Show speed screen</td><td>\n";
   webpage += "<input size='8' type='number' required name='speed_field' min='0' max='99999' value="+String(config.field)+" step='1'>\n";

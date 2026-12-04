@@ -11,7 +11,6 @@ change "SD(esp32)" to "SD"
 #include <SD.h>
 #include "ArduinoJson.h"
 
- 
 extern struct tm tmstruct ;
 extern int Time_Set_OK;
 extern int NTP_time_set;
@@ -112,6 +111,8 @@ void Session_results_M(GPS_speed M);
 void Session_results_S(GPS_time S);
 void Session_results_Alfa(Alfa_speed A,GPS_speed M);
 void TimeZone_env (float timezone);
+int Logtime_left (uint64_t);
+uint64_t Free_space(void); 
 /*
 void log_header_SBP(void);
 void log_SBP(void);
