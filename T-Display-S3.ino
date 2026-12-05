@@ -51,7 +51,7 @@ TFT_eSprite sprite = TFT_eSprite(&tft);
 TFT_eSprite sprite2 = TFT_eSprite(&tft);
 
 void setup() { 
-  setCpuFrequencyMhz(10);
+  //setCpuFrequencyMhz(10);
   Serial.begin(115200);
   Serial.print("Actual CPU freq @ boot= "); Serial.println (getCpuFrequencyMhz());
   EEPROM.begin(EEPROM_SIZE);

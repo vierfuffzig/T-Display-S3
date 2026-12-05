@@ -437,19 +437,16 @@ void Search_for_wifi(void) {
   while ((WiFi.status() != WL_CONNECTED)&(SoftAP_connection==false)){  
     if(Short_push35.Button_pushed()|Short_push15.Button_pushed()){ap_mode=true;esp_task_wdt_reset();break;}
     Update_bat();
-    /*      
-    if(ap_mode){Update_screen(WIFI_SOFT_AP);}
-    else {Update_screen(WIFI_STATION); }
-    Serial.print(".");
-    wifi_search--;
-    delay(1000);
-    */
-    if(ap_mode==false)Update_screen(WIFI_STATION);
-    else Update_screen(WIFI_SOFT_AP);
+    if(ap_mode==false) {
+      Update_screen(WIFI_STATION);
+    }
+    else {
+      Update_screen(WIFI_SOFT_AP);
+    }
     Serial.print(".");
     delay(1000);
     wifi_search--;
-    if(wifi_search<=0){
+    if(wifi_search<=0) {
       IP_adress = "0.0.0.0";
       break;
       }
