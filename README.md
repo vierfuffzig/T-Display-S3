@@ -27,7 +27,7 @@ GPS logger for Speedsurfing, based on ESP32 & Ublox  hardware.  This is a open s
 #### Setup
 - GPS powered from pins 1,2,3, power off in sleep mode
 - GPS serial Rx on pin 4, Tx on pin 5
-- switch on pin 10
+- switch on pin 11
   
 #### Software by RP6conrad
 - built for ublox M8, M9 or M10 type GPS reveivers with auto-detection and -cofiguration

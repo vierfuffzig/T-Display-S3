@@ -365,7 +365,7 @@ void html_config(String& webpage){
   webpage += "<tr><td>Speed unit</td><td>\n<select id='cal_speed' name='cal_speed' type='number'>\n";
   if(config.cal_speed == 3.6) webpage += "<option value='3.60' selected>km/h</option>\n"; else webpage += "<option value=3.60>km/h</option>\n";
   if(config.cal_speed <2) webpage += "<option value='1.9438' selected>knots</option>\n"; else webpage += "<option value=1.9438>knots</option>\n";
-  webpage += "</select>\n</td><td>Choose your preferred speed unit, km/h or knots</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Your preferred speed unit, km/h or knots</td>\n</tr>\n";
   //webpage += "</select>\n</td><td>cal_speed: is for the conversion from gps unit m/s to km/h (3.6)or knots (1.9438).</td>\n</tr>\n";
   //Auto detect gps bd rate and type
   webpage += "<tr>\n<td>GPS Type</td><td>\n<select id='GPS_Type' name='GPS_Type'>";
@@ -392,14 +392,14 @@ void html_config(String& webpage){
     Drop_down_menu(config.sample_rate,15,"15 Hz",webpage);
     Drop_down_menu(config.sample_rate,20,"20 Hz",webpage);
     }
-  webpage += "</select>\n</td><td>Choose 5Hz for good accuracy / filesize ratio. <br> Choose up to 10Hz in standard mode and up to 20Hz for M8 / M9 in performance mode. Higher rates produce larger files at higher CPU load. <br> One UBX NavPVT message is 100byte, log file size at 1Hz = 360kb/hour, at 10Hz = 3.6Mb/hour!<br>The M10's maximum sample-rates depend on GNSS settings: 4 GNSS : max  4 Hz, 3 GNSS : max 5 Hz, 2 GNSS : max 10 Hz !</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Choose 5Hz for good accuracy / filesize ratio.</td>\n</tr>\n";
   //cpu_freq
   webpage += "<tr>\n<td>CPU frequency</td><td>\n<select id='CPU_freq' name='CPU_freq'>";
   Drop_down_menu(config.cpu_freq,40,"40 MHz",webpage);
   Drop_down_menu(config.cpu_freq,80,"80 MHz",webpage);
   Drop_down_menu(config.cpu_freq,160,"160 MHz",webpage);
   Drop_down_menu(config.cpu_freq,240,"240 MHz",webpage);
-  webpage += "</select>\n</td><td>Choose 80MHz for optimal performance / battery-life ratio. CPU clock settings may limit possible log rates.<br> Maximum log rate at 40MHz CPU = 2 Hz, at 80MHz CPU = 5Hz, at 160MHz CPU = 10hz and at 240MHz CPU = 20Hz.</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Choose 80MHz for optimal performance / battery-life ratio.</td>\n</tr>\n";
   //gnss
   webpage += "<tr><td>GPS systems</td><td>\n<select id='gnss' name='gnss'>\n";
   if((config.ublox_type == M8_9600BD)|(config.ublox_type == M8_38400BD)|(config.ublox_type == M8_115200BD)){
@@ -414,12 +414,12 @@ void html_config(String& webpage){
   if((config.ublox_type == M9_9600BD)|(config.ublox_type == M9_38400BD)|(config.ublox_type == M9_115200BD)|(config.ublox_type == M10_9600BD)|(config.ublox_type == M10_115200BD)){
     Drop_down_menu(config.gnss,5,"GPS + GLONASS + GALILEO + BEIDOU",webpage);
     }   
-  webpage += "</select>\n</td><td>For M10 choose 3 systems for a good accuracy / log rate ratio. Optimal system choice may vary with geographical region. <br> For western europe choose GPS, Galileo and Beidou. <br> M8 (ROM version 2.01) : max 2 GNSS (GPS + GLONASS)<br> M8 (ROM version 3.01) : max 3 GNSS (GPS + GLONASS + GALILEO)<br> M9 : max 4 GNSS (GPS + GLONASS + GALILEO + BEIDOU)<br> M10: max 4 GNSS  (GPS + GLONASS + GALILEO + BEIDOU). <br> Choosing 3 or more systems may limit log rate!</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>For M10 choose 3 systems for a good accuracy / log rate ratio.</td>\n</tr>\n";
   //logUBX nav-sat message@rate/10
   webpage += "<tr><td>Log nav_sat</td><td>\n<select id='logUBX_nav_sat' name='logUBX_nav_sat'>\n";
   Drop_down_menu(config.logUBX_nav_sat,1,"ON",webpage);
   Drop_down_menu(config.logUBX_nav_sat,0,"OFF",webpage);
-  webpage += "</select>\n</td><td>Choose ON to save nav_sat messages in ubx format for optional GPS signal quality evaluation (u-center). Saves 1 nav_sat message for every 10 nav_pvt messages. <br> Requires to set logUBX to ON and log rate < 10 Hz !</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose ON to save nav_sat messages for optional GPS signal quality evaluation (u-center).</td>\n</tr>\n";  
    //Archive_days
   webpage += "<tr>\n<td>Archive days</td><td>\n";
   webpage += "<input size='8' type='number' required name='archive_days' min='0' max='1000' value="+String(config.archive_days)+" step='1'>\n";
@@ -427,11 +427,11 @@ void html_config(String& webpage){
   //speed_screen
   webpage += "<tr>\n<td>Speed screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='speed_screen' value="+String(config.speed_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed:<br> 1 = two small top row items showing 2s max and 2s avg, one bold central number showing actual speed<br> 2 = top row shows 10s max and and 10s avg, last 10s last run in bold letters<br> 3 = 2s max and session time plus total distance in bold letter<br> 4 = average alfa, half hour plus total distance in bold letters<br> Optionally toggle through multiple screens with a short button press</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed, toggle with short button press<br> see <a href='https://github.com/vierfuffzig/T-Display-S3/blob/main/images/Speed_Screens.jpg' target='_blank'>here</a></td>\n</tr>\n";  
   //speed_field
   webpage += "<tr>\n<td>Show speed screen</td><td>\n";
   webpage += "<input size='8' type='number' required name='speed_field' min='0' max='99999' value="+String(config.field)+" step='1'>\n";
-  webpage += "</select>\n</td><td>Setting to 0 switches off the screen while going faster than speed screen speed. Improves battery life !</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Set to 0 to switch off speed screens</td>\n</tr>\n";
   //speed_large_font
   #ifndef TTGO_T_DISPLAY
   webpage += "<tr><td>speed_large_font</td><td>\n<select id='speed_large_font' name='speed_large_font'>\n";
@@ -448,7 +448,7 @@ void html_config(String& webpage){
   //stat_screen
   webpage += "<tr>\n<td>Statistics screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='stat_screen' value="+String(config.stat_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Choose statistic screens. Choose more than one to toggle between screens. <br>1 = first row: 2s max, 5x10 avg, 100m, 250m, 500m and second row: alfa, mile, half hour, hour, distance<br>2 = distance, mile, hour, alfa<br>3 = 100m, 250m, 500m, 2s<br>4 = 100m, 250m, 500m, alfa<br>5 = best 10s runs<br>6 = best 250m runs<br>7 = best 500m runs<br>8 = best alfas</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose statistic screens<br>see <a href='https://github.com/vierfuffzig/T-Display-S3/blob/main/images/Stat_Screens.jpg' target='_blank'>here</a></td>\n</tr>\n";  
   //Stat_screens_time
   webpage += "<tr>\n<td>Stat screens toogle time</td><td>\n";
   webpage += "<input size='8' type='number' required name='Stat_screens_time' min='2' max='10' value="+String(config.Stat_screens_time)+" step='1'>\n";
@@ -522,22 +522,22 @@ void html_config(String& webpage){
   webpage += "<tr><td>Log SBP</td><td>\n<select id='logSBP' name='logSBP'>\n";
   if(config.logSBP == 1) webpage += "<option value='1' selected>ON</option>\n"; else webpage += "<option value='1'>ON</option>\n";
   if(config.logSBP == 0) webpage += "<option value='0' selected>OFF</option>\n"; else webpage += "<option value='0'>OFF</option>\n";
-  webpage += "</select>\n</td><td>Saves a logfile in sbp format including correction data. This is the original locosys navilink file standard, approved for upload to GP3S and use in competitions. Reduces filesize by ~70% vs ubx.</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Saves a logfile in sbp format</td>\n</tr>\n";  
   //logUBX
   webpage += "<tr><td>Log UBX</td><td>\n<select id='logUBX' name='logUBX'>\n";
   if(config.logUBX == 1) webpage += "<option value='1' selected>ON</option>\n"; else webpage += "<option value='1'>ON</option>\n";
   if(config.logUBX == 0) webpage += "<option value='0' selected>OFF</option>\n"; else webpage += "<option value='0'>OFF</option>\n";
-  webpage += "</select>\n</td><td>Saves a logfile in ubx format. This is the u-blox proprietary file format, approved for upload to GP3S.</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Saves a logfile in ubx format</td>\n</tr>\n";  
   //logGPY  
   webpage += "<tr><td>Log GPY</td><td>\n<select id='logGPY' name='logGPY'>\n";
   if(config.logGPY == 1) webpage += "<option value='1' selected>ON</option>\n"; else webpage += "<option value='1'>ON</option>\n";
   if(config.logGPY == 0) webpage += "<option value='0' selected>OFF</option>\n"; else webpage += "<option value='0'>OFF</option>\n";
-  webpage += "</select>\n</td><td>Saves a logfile in the new open source gpy format, approved for upload to GP3S. </td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Saves a logfile in gpy format</td>\n</tr>\n";  
   //logGPX  
   webpage += "<tr><td>Log GPX</td><td>\n<select id='logGPX' name='logGPX'>\n";
   if(config.logGPX == 1) webpage += "<option value='1' selected>ON</option>\n"; else webpage += "<option value='1'>ON</option>\n";
   if(config.logGPX == 0) webpage += "<option value='0' selected>OFF</option>\n"; else webpage += "<option value='0'>OFF</option>\n";
-  webpage += "</select>\n</td><td>Saves a logfile in gpx data exchange format at 1Hz. Useful for video overlay or other individual purposes, but NOT approved for GP3S upload or contest use due to consistency issues. </td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Saves a logfile in gpx format at 1Hz, NOT approved for GP3S!</td>\n</tr>\n";  
   //timezone
   webpage += "<tr>\n<td>Timezone</td><td>\n<select id='timezone' name='timezone' type='number'>\n"; 
   Drop_down_menu(config.timezone,-11.0,"-11 (Pacific/Samoa)",webpage);
@@ -576,7 +576,7 @@ void html_config(String& webpage){
   Drop_down_menu(config.timezone,12.75,"+12:45 (Pacific/Chatham)",webpage);
   Drop_down_menu(config.timezone,13.0,"+13 (Pacific/Fakaofo)",webpage);
   Drop_down_menu(config.timezone,14.0,"+14 (Pacific/Kiritimati)",webpage);    
-  webpage += "</select>\n</td><td>Sets local time offset from UTC, can be fractional / negative ! <a href='https://en.wikipedia.org/wiki/List_of_UTC_offsets' target='_blank'>this Link</a></td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Sets local time offset from UTC</td>\n</tr>\n";
   //timezone daylight saving
   webpage += "<tr><td>Daylight Saving</td><td>\n<select id='timezone_DST' name='timezone_DST'>\n";
   if(config.timezone_DST == 1) webpage += "<option value='1' selected>ON</option>\n"; else webpage += "<option value='1'>ON</option>\n";
@@ -588,21 +588,21 @@ void html_config(String& webpage){
   Drop_down_menu(config.file_date_time,1,"name_date_time",webpage);   
   Drop_down_menu(config.file_date_time,2,"date_time_name",webpage);
   Drop_down_menu(config.file_date_time,3,"name_date_time_MAC",webpage);
-  webpage += "</select>\n</td><td>Choose the desired order of filename elements. Set to 1 for standard filename sequence: name_date_time.</td>\n</tr>\n"; 
+  webpage += "</select>\n</td><td>Set to 1 for standard filename sequence</td>\n</tr>\n"; 
   //UBXfile
   webpage += "<tr>\n<td>Your name</td><td>\n";
   webpage += "<input size='10' type='text' required name='UBXfile' value="+String(config.UBXfile)+">\n";
-  webpage += "</select>\n</td><td>Choose an individual name for your logs, maximum is 10 characters! Other filename elements will be added as set in filename sequence.</td>\n</tr>\n";
+  webpage += "</select>\n</td><td>Choose an individual name for your logs, max 10 characters</td>\n</tr>\n";
   //Sleep_info
   String Sleep_info="\"" + String(config.Sleep_info) + "\"";
   webpage += "<tr>\n<td>Sleep info</td><td>\n";
   webpage += "<input size='21' type='text' required name='Sleep_info' value="+Sleep_info+">\n";//size 20 -> 21
-  webpage += "</select>\n</td><td>Text to display during sleep on e-paper hardware. Maximun 21 characters. </td>\n</tr>\n";
+  webpage += "</select>\n</td><td>For e-paper hardware only. Maximun 21 characters. </td>\n</tr>\n";
   //reboot the esp
   webpage += "<tr><td>Save and reboot</td><td>\n<select id='reboot' name='reboot'>\n";
   webpage += "<option value='yes' selected>yes</option>\n";
   webpage += "<option value='no'>no</option>\n";
-  webpage += "</select>\n</td><td>Set to yes for reboot after config changes. Required for new config to take effect.</td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Set to yes for config changes to take effect.</td>\n</tr>\n";  
 }
 
  const char html_config_footer[] PROGMEM = R"=====(
