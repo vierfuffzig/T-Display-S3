@@ -124,7 +124,7 @@ const char* gpsChip(int longname) {
       break;
   }
 }  
-void speed_items(String Item1, String Item2, float Value1, float Value2, float ValueBold) {
+void speed_items(String Item1, String Item2, String ItemBold, float Value1, float Value2, float ValueBold, int Decs1, int Decs2, int DecsBold) {
   sprite.fillSprite(TFT_BLACK);
   sprite.setTextColor(TFT_CYAN);
   sprite.unloadFont();
@@ -134,7 +134,7 @@ void speed_items(String Item1, String Item2, float Value1, float Value2, float V
   sprite.unloadFont();
   sprite.loadFont(Aerial30);
   sprite.setTextColor(TFT_WHITE);
-  sprite.print(Value1,0);
+  sprite.print(Value1,Decs1);
   sprite.unloadFont();
   sprite.loadFont(Noto_Sans_Bold26);
   sprite.setCursor(170,10);
@@ -143,15 +143,17 @@ void speed_items(String Item1, String Item2, float Value1, float Value2, float V
   sprite.unloadFont();
   sprite.setTextColor(TFT_WHITE);
   sprite.loadFont(Aerial30);
-  sprite.println(Value2,0);
-  sprite.setCursor(10,130);
-  sprite.setTextColor(TFT_WHITE);
+  sprite.println(Value2,Decs2);
+  sprite.setCursor(10,90);
   sprite.unloadFont();
+  sprite.loadFont(Noto_Sans_Bold26);
+  sprite.setTextColor(TFT_CYAN);
+  sprite.print(ItemBold);
+  sprite.unloadFont();
+  sprite.setCursor(80,140);
   sprite.setFreeFont(&FreeSansBold60pt7b);
-  //sprite.setTextSize(2);
-  //sprite.setFreeFont(&SansSerif_bold_96_nr);
-  sprite.print(ValueBold,1);
-  //sprite.setTextSize(2);
+  sprite.setTextColor(TFT_WHITE);
+  sprite.print(ValueBold,DecsBold);
   sprite.pushSprite(0,0);
 }
  void Stats_4lines(String Message1, String Message2, String Message3, String Message4, float Value1, float Value2, float Value3, float Value4) {
@@ -473,17 +475,25 @@ void Update_screen(int screen){
 //*********************************************************************************************************************************************************************
   if(screen==SPEED) {
     if (config.field_actual == SPEED1) {
-    speed_items("2sMax: ", "2sAvg: ", S2.display_max_speed * calibration_speed, S2.avg_5runs * calibration_speed, gps_speed * calibration_speed);
+    speed_items("2sM: ", "Avg: ", "Spd: ", S2.display_max_speed * calibration_speed, S2.avg_5runs * calibration_speed, gps_speed * calibration_speed,1,1,1);
     }
   if (config.field_actual == SPEED2) {
-    speed_items("10sMax: ", "10sAvg: ", S10.display_max_speed * calibration_speed, S10.avg_5runs * calibration_speed, S10.display_last_run * calibration_speed);
+    speed_items("10sM: ", "Avg: ", "Last: ", S10.display_max_speed * calibration_speed, S10.avg_5runs * calibration_speed, S10.display_last_run * calibration_speed,1,1,1);
     }
   if (config.field_actual == SPEED3) {
+    int dis_decs = 1;
+    if ((Ublox.total_distance / 1000.0/1000.0)>99.9) {
+      dis_decs = 0;
+    }
     float session_time = (millis() - start_logging_millis) / 1000;
-    speed_items("2sMax: ", "time: ", S2.display_max_speed * calibration_speed, session_time / 60, Ublox.total_distance / 1000.0/1000.0);
+    speed_items("2sM: ", "time: ", "Dst: ", S2.display_max_speed * calibration_speed, session_time / 60, Ublox.total_distance / 1000.0/1000.0,1,0,dis_decs);
     }
   if (config.field_actual == SPEED4) {
-    speed_items("Alfa: ", "1/2h: ", A500.avg_speed[9] * calibration_speed, S1800.display_max_speed * calibration_speed, Ublox.total_distance / 1000.0/1000.0);
+    int dis_decs = 1;
+    if ((Ublox.total_distance / 1000.0/1000.0)>99.9) {
+      dis_decs = 0;
+    }
+    speed_items("Alfa: ", "1/2h: ", "Dst: ", A500.avg_speed[9] * calibration_speed, S1800.display_max_speed * calibration_speed, Ublox.total_distance / 1000.0/1000.0,1,1,dis_decs);
     }
   }
     
