@@ -8,6 +8,9 @@
 * add logtime_left
 * add session_time
 * change color scheme and stat screen layouts
+* fix switch to ap-mode
+* improve speed screens
+* add speed- / stat- screen reference images
   ### Changes SW 5.92
 * Support for 115200 baud gps modules (Beitian Bx122)
 * Added two digits after decimal point in some statscreens

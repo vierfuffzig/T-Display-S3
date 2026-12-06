@@ -2,7 +2,7 @@
 #define ESP_FUNCTIONS
 
 String IP_adress="0.0.0.0";
-const char SW_version[16]="5.93e";
+const char SW_version[16]="6.01";
 const char E_paper_version[16]="T-Display-S3";
 
 char Ublox_type[20]="Ublox unknown...";
