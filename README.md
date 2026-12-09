@@ -2,7 +2,7 @@
 
 An open source GPS-logger for Speedsurfing by Rp6conrad, based on ESP32 & Ublox  hardware. Approved for [http://gps-speedsurfing.com](http://gps-speedsurfing.com)
 
-![ESP GPS banner 1024x500](https://user-images.githubusercontent.com/58887243/228194449-03b4aee7-f6ac-44cf-936f-beec46ba28fb.jpg)
+![ESP GPS](https://raw.githubusercontent.com/vierfuffzig/T-Display-S3/refs/heads/main/images/ESP-GPS_Hardware1.png)
 
 ## Forked from https://github.com/RP6conrad/T_display
 
