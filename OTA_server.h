@@ -295,14 +295,14 @@ void SD_dir(int archive) {
     //String free_space = "Free storage space = " + file_size(free_kbytes);
     String free_space = "Free storage space = " + file_size(Free_space()) + ". Logspace left: "+logtime_left(Logtime_left(Free_space()));
     if(Logtime_left(Free_space())<200)free_space= "<h3>"+ font_color_start+free_space+font_color_end + "</h3>";
-    String voltage_lipo = "&emsp;Bat voltage = " + String(RTC_voltage_bat, 2) + " Volt";
+    String voltage_lipo = "&emsp;Bat = " + String(RTC_voltage_bat, 2) + " Volt";
     String firmware = "Firmware "+ String(SW_version);
     String gps_warning = "<h3>"+ font_color_start+"Sample-rate too high for the actual gnss setting, possible lost points in the log file !!"+font_color_end + "</h3>";
     String CPU_freq =  "<h3>"+ font_color_start+"For 5 Hz sample_rate, CPU freq of 80 MHz is sufficient. For 10 Hz, CPU freq of 160 MHz gives the maximal performance."+font_color_end + "</h3>";
     bool GPS_warning=false;
     bool CPU_freq_warning = false;
-    if(bat_perc<VOLTAGE_LOW) voltage_percent = "&emsp;"+font_color_start+"Bat = " + String(bat_perc,0)+" % &emsp;"+font_color_end;
-    else voltage_percent = "&emsp;Bat % = " + String(bat_perc,0)+" % &emsp;";
+    if(bat_perc<VOLTAGE_LOW) voltage_percent = "&emsp;"+font_color_start+"Charge = " + String(bat_perc,0)+" % &emsp;"+font_color_end;
+    else voltage_percent = "&emsp;Charge = " + String(bat_perc,0)+" % &emsp;";
     if ((config.ublox_type == M10_9600BD) | (config.ublox_type == M10_38400BD) | (config.ublox_type == AUTO_DETECT)) {  //limit sample rate for 3/4 GNSS M10, prevent lost points
       if (((config.gnss == 3) & (config.sample_rate> 5)) | ((config.gnss== 4) & (config.sample_rate > 8)) | ((config.gnss== 5) & (config.sample_rate > 4))) {GPS_warning=true;}
        }

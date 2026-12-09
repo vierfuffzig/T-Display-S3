@@ -2,7 +2,7 @@
 #define ESP_FUNCTIONS
 
 String IP_adress="0.0.0.0";
-const char SW_version[16]="6.01";
+const char SW_version[16]="6.02";
 const char E_paper_version[16]="T-Display-S3";
 
 char Ublox_type[20]="Ublox unknown...";
@@ -29,7 +29,7 @@ int GPS_OK = 0;
 int analog_bat;
 int first_fix_GPS,run_count,old_run_count,stat_count,GPS_delay;
 int start_logging_millis;
-int wifi_search=10;
+int wifi_search=5; // was 10
 int ftpStatus=0;
 int last_gps_msg=0;
 int nav_pvt_message=0;

@@ -143,7 +143,15 @@ void speed_items(String Item1, String Item2, String ItemBold, float Value1, floa
   sprite.unloadFont();
   sprite.setTextColor(TFT_WHITE);
   sprite.loadFont(Aerial30);
-  sprite.println(Value2,Decs2);
+  if (config.field_actual == SPEED3) {
+    int smins = (millis() - start_logging_millis) / 60000;
+    int shrs = smins / 60;
+    smins %= 60;
+  sprite.printf("%d:%02d\n",shrs,smins);
+  }
+  else {
+    sprite.println(Value2,Decs2);
+  }
   sprite.setCursor(10,90);
   sprite.unloadFont();
   sprite.loadFont(Noto_Sans_Bold26);
@@ -306,26 +314,28 @@ void Boot_Screen1(float lipo_voltage){
     }   
 }
 void Off_screen(int choice){
-sprite.fillSprite(TFT_BLACK);
-sprite.setTextColor(TFT_YELLOW);
-sprite.unloadFont();
-sprite.loadFont(Aerial30);
-sprite.setCursor(10,10);
-sprite.println("ESP-GPS off");
-sprite.unloadFont();
-sprite.loadFont(Noto_Sans_Bold26);
-sprite.setCursor(10,40);
-sprite.setTextColor(TFT_CYAN);
-sprite.println("Saving session");
-float session_time = (millis() - start_logging_millis) / 1000;
-sprite.setCursor(10,65);
-sprite.print("Time: ");sprite.print(session_time/60, 0);sprite.println(" min");
-sprite.setCursor(10,90);
-sprite.print("5x10: ");sprite.print(RTC_avg_10s, 2);sprite.println(" kn");
-sprite.setCursor(10,115);
-sprite.print("Dist: ");sprite.print(Ublox.total_distance / 1000000, 0);sprite.println(" km");
-Bat_level_Simon(0);
-sprite.pushSprite(0,0);
+  int smins = (millis() - start_logging_millis) / 60000;
+    int shrs = smins / 60;
+    smins %= 60;
+  sprite.fillSprite(TFT_BLACK);
+  sprite.setTextColor(TFT_YELLOW);
+  sprite.unloadFont();
+  sprite.loadFont(Aerial30);
+  sprite.setCursor(10,10);
+  sprite.println("ESP-GPS off");
+  sprite.unloadFont();
+  sprite.loadFont(Noto_Sans_Bold26);
+  sprite.setCursor(10,40);
+  sprite.setTextColor(TFT_CYAN);
+  sprite.print("2sMax: ");sprite.print(RTC_max_2s, 1);sprite.println(" kn");
+  sprite.setCursor(10,65);
+  sprite.print("5x10: ");sprite.print(RTC_avg_10s, 1);sprite.println(" kn");
+  sprite.setCursor(10,90);
+  sprite.print("Time: ");sprite.printf("%d:%02d\n",shrs,smins);
+  sprite.setCursor(10,115);
+  sprite.print("Dist: ");sprite.print(Ublox.total_distance / 1000000, 0);sprite.println(" km");
+  Bat_level_Simon(0);
+  sprite.pushSprite(0,0);
 }
 
 //****************************************************************************************************************************************  
@@ -485,8 +495,8 @@ void Update_screen(int screen){
     if ((Ublox.total_distance / 1000.0/1000.0)>99.9) {
       dis_decs = 0;
     }
-    float session_time = (millis() - start_logging_millis) / 1000;
-    speed_items("2sM: ", "time: ", "Dst: ", S2.display_max_speed * calibration_speed, session_time / 60, Ublox.total_distance / 1000.0/1000.0,1,0,dis_decs);
+    float session_time = 0;//(millis() - start_logging_millis) / 60000;
+    speed_items("2sM: ", "time: ", "Dst: ", S2.display_max_speed * calibration_speed, session_time, Ublox.total_distance / 1000.0/1000.0,1,0,dis_decs);
     }
   if (config.field_actual == SPEED4) {
     int dis_decs = 1;
@@ -498,10 +508,13 @@ void Update_screen(int screen){
   }
     
 //****************************************************************************************************************************************************************************
-  if(screen==STATS1){ 
+  if(screen==STATS1){
+    int smins = (millis() - start_logging_millis) / 60000;
+    int shrs = smins / 60;
+    smins %= 60;
     #define ROW1 80
     #define ROW2 160
-    #define ROW3 240
+    #define ROW3 220
     #define DIS_WIDTH 310 //was 240 for noto_sans_bold_26
     sprite.fillSprite(TFT_BLACK);
     //sprite.unloadFont();sprite.loadFont(Aerial30); //Noto_Sans_Bold26);
@@ -512,20 +525,20 @@ void Update_screen(int screen){
     sprite.setCursor(ROW2,10);sprite.print("alfa:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,10);sprite.println(A500.avg_speed[9] * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
     //sprite.drawLine(10, sprite.getCursorY() - 4,DIS_WIDTH, sprite.getCursorY() - 4, TFT_PINK);
     // line 2
-    sprite.setCursor(10,40);sprite.print("5x10:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(S10.avg_5runs * calibration_speed, 1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
-    sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("mile:");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.println(M1852.display_max_speed* calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
-    //sprite.drawLine(10, sprite.getCursorY() - 4,DIS_WIDTH, sprite.getCursorY() - 4, TFT_PINK);
-    // line 3
-    sprite.setCursor(10,70);sprite.print("100:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(M100.display_max_speed * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    sprite.setCursor(10,40);sprite.print("5.10:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(S10.avg_5runs * calibration_speed, 1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
     sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("1/2h:");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.println(S1800.display_max_speed* calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
     //sprite.drawLine(10, sprite.getCursorY() - 4,DIS_WIDTH, sprite.getCursorY() - 4, TFT_PINK);
+    // line 3
+    sprite.setCursor(10,70);sprite.print("250:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(M250.display_max_speed * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("1h:");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.println(S3600.display_max_speed* calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    //sprite.drawLine(10, sprite.getCursorY() - 4,DIS_WIDTH, sprite.getCursorY() - 4, TFT_PINK);
     // line 4
-    sprite.setCursor(10,100);sprite.print("250:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(M250.display_max_speed * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
-    sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("1h: ");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.println(S3600.display_max_speed* calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    sprite.setCursor(10,100);sprite.print("500:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(M500.display_max_speed * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("Dst: ");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.println(Ublox.total_distance / 1000.0/1000.0,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
     //sprite.drawLine(10, sprite.getCursorY() - 4,DIS_WIDTH, sprite.getCursorY() - 4, TFT_PINK);
     // line 5
-    sprite.setCursor(10,130);sprite.print("500:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(M500.display_max_speed * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
-    sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("Dis:");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.println(Ublox.total_distance / 1000.0/1000.0,0);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    sprite.setCursor(10,130);sprite.print("NM:");sprite.unloadFont();sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW1,sprite.getCursorY());sprite.print(M1852.display_max_speed * calibration_speed,1);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
+    sprite.setCursor(ROW2,sprite.getCursorY());sprite.print("time:");sprite.setTextColor(TFT_WHITE);sprite.loadFont(Aerial30);sprite.setCursor(ROW3,sprite.getCursorY());sprite.printf("%d:%02d\n",shrs,smins);sprite.unloadFont();sprite.setTextColor(TFT_CYAN);sprite.loadFont(Noto_Sans_Bold26);
     //sprite.drawLine(10, sprite.getCursorY() - 4,DIS_WIDTH, sprite.getCursorY() - 4, TFT_PINK);
 
     Bat_level_Simon(0);
@@ -540,7 +553,7 @@ if (screen == STATS3) {
 if (screen == STATS4) {
     Stats_4lines("100m: ", "250m: ", "500m: ", "Alfa: ",M100.display_max_speed * calibration_speed, M250.display_max_speed * calibration_speed,M500.display_max_speed * calibration_speed, A500.avg_speed[9] * calibration_speed);
   }
-if(screen==STATS5) {Best_5_runs_S("Run", S10) ;}
+if(screen==STATS5) {Best_5_runs_S("10s", S10) ;}
 if(screen==STATS6) {Best_5_runs("250m", M250) ;}
 if(screen==STATS7) {Best_5_runs("500m", M500) ;}  
 if(screen==STATS8) {Best_5_Alfas_A("Alfa", A500) ;}  

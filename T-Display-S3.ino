@@ -127,7 +127,7 @@ void setup() {
     WiFi.disconnect();
     WiFi.begin(ssid2, password2);
     actual_ssid=ssid2;  
-    wifi_search=10;
+    wifi_search=5;
    }
   if ((WiFi.status() != WL_CONNECTED)&(ap_mode==false)) { 
     Serial.println("search SSID2");

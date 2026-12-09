@@ -427,7 +427,7 @@ void html_config(String& webpage){
   //speed_screen
   webpage += "<tr>\n<td>Speed screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='speed_screen' value="+String(config.speed_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed, toggle with short button press<br> see <a href='https://github.com/vierfuffzig/T-Display-S3/blob/main/images/Speed_Screens.jpg' target='_blank'>here</a></td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose what is displayed while going faster than speed screen speed, toggle with short button press<br> see <a href='https://raw.githubusercontent.com/vierfuffzig/T-Display-S3/refs/heads/main/images/Speed_Screens.jpg' target='_blank'>here</a></td>\n</tr>\n";  
   //speed_field
   webpage += "<tr>\n<td>Show speed screen</td><td>\n";
   webpage += "<input size='8' type='number' required name='speed_field' min='0' max='99999' value="+String(config.field)+" step='1'>\n";
@@ -448,7 +448,7 @@ void html_config(String& webpage){
   //stat_screen
   webpage += "<tr>\n<td>Statistics screen</td><td>\n";
   webpage += "<input size='9' type='text' required name='stat_screen' value="+String(config.stat_screen)+">\n";//input size 9
-  webpage += "</select>\n</td><td>Choose statistic screens<br>see <a href='https://github.com/vierfuffzig/T-Display-S3/blob/main/images/Stat_Screens.jpg' target='_blank'>here</a></td>\n</tr>\n";  
+  webpage += "</select>\n</td><td>Choose statistic screens<br>see <a href='https://raw.githubusercontent.com/vierfuffzig/T-Display-S3/refs/heads/main/images/Stat_Screens.jpg' target='_blank'>here</a></td>\n</tr>\n";  
   //Stat_screens_time
   webpage += "<tr>\n<td>Stat screens toogle time</td><td>\n";
   webpage += "<input size='8' type='number' required name='Stat_screens_time' min='2' max='10' value="+String(config.Stat_screens_time)+" step='1'>\n";
